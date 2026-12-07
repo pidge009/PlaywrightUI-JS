@@ -2,10 +2,10 @@ import { Given, When, Then } from '@cucumber/cucumber'
 import { expect } from '@playwright/test'
 
 
-Given('we are logged to Ecommerce Apllication with {string} and {string}', async function (username, password) {
+Given('we are logged to Ecommerce Application with {string}', async function (username) {
     const loginPage = this.poManager.getLoginPage()
     await loginPage.goTo()
-    await loginPage.validLogin(username, password)
+    await loginPage.validLogin(username)
 })
 
 When('Add {string} to cart', async function (productName) {

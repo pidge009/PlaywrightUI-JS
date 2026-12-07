@@ -22,6 +22,9 @@ jobs:
     - name: Run Playwright tests
       env:
         PLAYWRIGHT_SERVICE_URL: ${{ vars.PLAYWRIGHT_SERVICE_URL }}
+        BASE_URL: ${{ vars.BASE_URL }}
+        API_BASE_URL: ${{ vars.API_BASE_URL }}
+        PASSWORD: ${{ secrets.PASSWORD }}
       run: npx playwright test --config=playwright.service.config.js --workers=4
     - uses: actions/upload-artifact@v4
       if: ${{ !cancelled() }}
