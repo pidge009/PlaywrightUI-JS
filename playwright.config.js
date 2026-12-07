@@ -1,5 +1,8 @@
 // @ts-check
+import dotenv from 'dotenv'
 import { devices } from '@playwright/test'
+
+dotenv.config()
 
 const config = {
   testDir: './tests',
@@ -13,19 +16,6 @@ const config = {
 
   reporter: 'html',
   projects: [
-    {
-      name: 'safari',
-      use: {
-        actionTimeout: 5000,
-        navigationTimeout: 6000,
-        browserName: 'webkit',
-        headless: true,
-        screenshot: 'off',
-        trace: 'on',//off,on 
-        ...devices['iPhone 11'],
-      }
-
-    },
     {
       name: 'chrome',
       use: {

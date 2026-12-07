@@ -1,3 +1,4 @@
+import 'dotenv/config' // Load .env before POManager/env.js so BASE_URL, PASSWORD etc. are set when those modules read process.env.
 import { After, AfterStep, Before, Status } from "@cucumber/cucumber";
 import { POManager } from '../../pageobjects/POManager.js'
 import { chromium } from '@playwright/test'

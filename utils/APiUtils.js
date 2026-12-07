@@ -1,3 +1,5 @@
+import { API_BASE_URL } from './env.js'
+
 class APiUtils {
     constructor(apiContext, loginPayLoad) {
         this.apiContext = apiContext
@@ -5,7 +7,7 @@ class APiUtils {
     }
 
     async getToken() {
-        const loginResponse = await this.apiContext.post("https://rahulshettyacademy.com/api/ecom/auth/login", {
+        const loginResponse = await this.apiContext.post(`${API_BASE_URL}/ecom/auth/login`, {
             data: this.loginPayLoad
         }); // 200, 201
         const loginResponseJson = await loginResponse.json()
@@ -17,7 +19,7 @@ class APiUtils {
     async createOrder(orderPayLoad) {
         let response = {}
         response.token = await this.getToken()
-        const orderResponse = await this.apiContext.post("https://rahulshettyacademy.com/api/ecom/order/create-order", {
+        const orderResponse = await this.apiContext.post(`${API_BASE_URL}/ecom/order/create-order`, {
             data: orderPayLoad,
             headers: {
                 'Authorization': response.token,
