@@ -1,0 +1,21 @@
+{
+  "name": "PlayWrightAutomation",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "npx playwright test tests/demo.spec.js --headed",
+    "test:allure": "npx playwright test --reporter=line,allure-playwright && npx allure generate ./allure-results --clean && npx allure open ./allure-report",
+    "test:Azure": "npx playwright test --config=playwright.service.config.js --workers=4 --reporter=line,allure-playwright && npx allure generate ./allure-results --clean && npx allure open ./allure-report"
+  },
+  "keywords": [],
+  "author": "Prasad Gupchup",
+  "license": "ISC",
+  "devDependencies": {
+    "@azure/identity": "^4.14.1",
+    "@azure/playwright": "^1.1.6",
+    "@cucumber/cucumber": "^13.3.0",
+    "@playwright/test": "^1.19.1",
+    "allure-playwright": "^3.16.0"
+  }
+}

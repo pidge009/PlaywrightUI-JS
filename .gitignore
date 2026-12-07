@@ -1,0 +1,15 @@
+
+# Playwright
+node_modules/
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
+/allure-report/
+/allure-results/
+/.gitignore/
+/.gitattributes/
+/command.txt/
+/cucumberFailed.png/
+/package-lock.json/
